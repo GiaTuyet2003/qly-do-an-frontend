@@ -1,0 +1,74 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="container-fluid p-4">
+
+    <h2>Báo cáo hệ thống</h2>
+
+    <table class="table table-bordered table-hover mt-3">
+
+      <thead class="table-primary">
+
+        <tr>
+
+          <th>ID</th>
+          <th>Loại báo cáo</th>
+          <th>Mô tả</th>
+          <th>Ngày tạo</th>
+          <th>File</th>
+          <th>Thao tác</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let report of reports">
+
+          <td>{{ report.Id }}</td>
+
+          <td>{{ report.ReportType }}</td>
+
+          <td>{{ report.Description }}</td>
+
+          <td>
+            {{ report.GeneratedAt | date:'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td>
+
+            <a
+              [href]="report.FilePath"
+              target="_blank">
+
+              Xem file
+
+            </a>
+
+          </td>
+
+          <td>
+
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteReport(report.Id!)">
+
+              Xóa
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

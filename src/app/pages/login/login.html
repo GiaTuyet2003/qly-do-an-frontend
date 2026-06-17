@@ -1,0 +1,51 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <!-- FORM -->
+    <div class="login-form">
+
+      <h2>Quản Lý Đồ Án</h2>
+
+      <p class="subtitle">
+        Đăng nhập để tiếp tục
+      </p>
+
+      <div class="mb-3">
+        <label>Tên đăng nhập</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="username">
+      </div>
+
+      <div class="mb-3">
+        <label>Mật khẩu</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="password">
+      </div>
+
+      <button
+        class="btn-login"
+        (click)="login()">
+
+        Đăng nhập
+
+      </button>
+
+    </div>
+
+    <!-- HÌNH ẢNH -->
+    <div class="login-image">
+
+      <img
+        src="images/login-banner.png"
+        alt="Login Banner">
+
+    </div>
+
+  </div>
+
+</div>

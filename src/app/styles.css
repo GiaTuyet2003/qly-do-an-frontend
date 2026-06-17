@@ -1,0 +1,41 @@
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  height:100%;
+
+  overflow-x:hidden;
+
+  background:#f4f6f9;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+.container-fluid{
+  margin-left:250px !important;
+  margin-top:70px !important;
+
+  width:calc(100% - 250px) !important;
+
+  padding:25px !important;
+}
+
+.table{
+  background:white;
+}
+
+.card{
+  border:none;
+  border-radius:10px;
+
+  box-shadow:
+  0 2px 10px rgba(0,0,0,.08);
+}
+
+.btn{
+  border-radius:6px;
+}

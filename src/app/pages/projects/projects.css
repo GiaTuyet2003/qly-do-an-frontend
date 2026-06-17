@@ -1,0 +1,179 @@
+:host {
+
+  display: block;
+
+  min-height: 100vh;
+
+  background: linear-gradient(
+    135deg,
+    #C5DCF7 0%,
+    #D0E2F5 40%,
+    #C7E8DE 75%,
+    #BFD8DE 100%
+  );
+}
+
+/* ===== Container ===== */
+
+.container-fluid {
+
+  margin-left: 260px;
+
+  margin-top: 80px;
+
+  padding: 25px;
+
+  width: calc(100% - 290px);
+}
+
+/* ===== Khung nội dung ===== */
+
+.content-box {
+
+  background: #ffffff;
+
+  border-radius: 24px;
+
+  padding: 25px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+}
+
+/* ===== Tiêu đề ===== */
+
+h2 {
+
+  color: #1e293b;
+
+  font-size: 26px;
+
+  font-weight: 700;
+
+  margin: 0;
+}
+
+/* ===== Card ===== */
+
+.card {
+
+  border: none;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 4px 15px rgba(0,0,0,.06);
+}
+
+/* ===== Table ===== */
+
+.table {
+
+  background: #ffffff;
+
+  font-size: 14px;
+
+  margin-bottom: 0;
+
+}
+
+.table thead {
+
+  background: #f8fafc;
+}
+
+.table thead th {
+
+  font-weight: 600;
+
+  color: #334155;
+
+  text-align: center;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table th,
+.table td {
+
+  padding: 12px;
+
+  vertical-align: middle;
+}
+
+.table tbody td {
+
+  color: #475569;
+}
+
+.table tbody tr:hover {
+
+  background: #f8fafc;
+}
+
+/* ===== Cột thao tác ===== */
+
+.table td:last-child {
+
+  white-space: nowrap;
+}
+
+/* ===== Button ===== */
+
+.btn {
+
+  border-radius: 10px;
+
+  font-weight: 500;
+}
+
+/* ===== Nút sửa/xóa nằm ngang ===== */
+
+td .btn {
+
+  min-width: 65px;
+
+  height: 32px;
+
+  padding: 4px 10px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  vertical-align: middle;
+}
+
+/* Khoảng cách giữa các nút */
+
+td .btn:not(:last-child) {
+
+  margin-right: 8px;
+}
+
+/* ===== Badge ===== */
+
+.badge {
+
+  padding: 6px 10px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 992px) {
+
+  .container-fluid {
+
+    margin-left: 20px;
+
+    width: auto;
+  }
+}

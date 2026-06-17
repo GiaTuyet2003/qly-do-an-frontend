@@ -1,0 +1,80 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="container-fluid p-4">
+     <div class="content-box">
+    <div
+      class="d-flex justify-content-between align-items-center">
+
+      <h2>
+      Quản lý người dùng
+    </h2>
+
+    <button
+      class="btn btn-primary"
+      (click)="addUser()">
+
+      Thêm người dùng
+
+    </button>
+
+  </div>
+
+  <div class="card shadow-sm">
+
+    <div class="card-body p-0">
+
+      <table class="table table-hover mb-0">
+
+        <thead class="table-light">
+
+          <tr>
+
+            <th>ID</th>
+            <th>Username</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th width="180">Thao tác</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let user of users">
+
+            <td>{{ user.Id }}</td>
+            <td>{{ user.Username }}</td>
+            <td>{{ user.FullName }}</td>
+            <td>{{ user.Email }}</td>
+            <td>{{ user.Role }}</td>
+
+            <td>
+
+
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="deleteUser(user.Id!)">
+
+                Xóa
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

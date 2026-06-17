@@ -1,0 +1,126 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="container-fluid">
+
+    <div class="content-box">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2 class="mb-0">Quản lý Đánh giá</h2>
+
+        <button
+          class="btn btn-primary"
+          (click)="addEvaluation()">
+
+          Thêm đánh giá mới
+
+        </button>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-body p-0">
+
+          <table class="table table-hover mb-0">
+
+            <thead class="table-light">
+
+              <tr>
+                <th>ID</th>
+                <th>Đề tài</th>
+                <th>Hội đồng</th>
+                <th>Phiên</th>
+                <th>Ngày đánh giá</th>
+                <th>Tổng điểm</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let eval of evaluations">
+
+                <td>{{ eval.Id }}</td>
+                <td>{{ projectsMap[eval.ProjectId] || 'N/A' }}</td>
+                <td>{{ eval.BoardId }}</td>
+                <td>{{ eval.Session }}</td>
+                <td>{{ eval.EvaluationDate | date:'dd/MM/yyyy' }}</td>
+
+                <td>
+                  {{ eval.TotalScore != null ? eval.TotalScore : 'Chưa tính' }}
+                </td>
+
+                <td>
+
+                  <span
+                    class="badge"
+                    [class.bg-warning]="eval.Status === 'Pending'"
+                    [class.bg-success]="eval.Status === 'Approved'"
+                    [class.bg-danger]="eval.Status === 'Rejected'">
+
+                    {{ eval.Status }}
+
+                  </span>
+
+                </td>
+
+                <td>
+
+                  <button
+                    class="btn btn-warning btn-sm me-1"
+                    (click)="editEvaluation(eval.Id!)">
+
+                    Sửa
+
+                  </button>
+
+                  <button
+                    class="btn btn-success btn-sm me-1"
+                    (click)="approveEvaluation(eval.Id!)">
+
+                    Duyệt
+
+                  </button>
+
+                  <button
+                    class="btn btn-danger btn-sm"
+                    (click)="deleteEvaluation(eval.Id!)">
+
+                    Xóa
+
+                  </button>
+
+                </td>
+
+              </tr>
+
+              <tr *ngIf="evaluations.length === 0">
+
+                <td colspan="8" class="text-center py-4 text-muted">
+
+                  Chưa có đánh giá nào
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

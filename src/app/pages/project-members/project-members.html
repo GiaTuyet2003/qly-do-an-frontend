@@ -1,0 +1,109 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex">
+
+<app-sidebar></app-sidebar>
+
+  <div class="container-fluid p-4">
+
+<div class="content-box">
+
+  <div
+    class="d-flex justify-content-between align-items-center">
+
+    <h2>
+      Thành viên đồ án
+    </h2>
+
+    <button
+      class="btn btn-primary"
+      (click)="addMember()">
+
+      Thêm thành viên
+
+    </button>
+
+  </div>
+
+  <table
+    class="table table-hover mt-3">
+
+    <thead class="table-light">
+
+      <tr>
+
+        <th>ID</th>
+
+        <th>Project ID</th>
+
+        <th>Mã sinh viên</th>
+
+        <th>Họ tên</th>
+
+        <th>Vai trò</th>
+
+        <th width="180">
+          Thao tác
+        </th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let item of members">
+
+        <td>{{ item.Id }}</td>
+
+        <td>{{ item.ProjectId }}</td>
+
+        <td>{{ item.MaSinhVien }}</td>
+
+        <td>{{ item.HoVaTen }}</td>
+
+        <td>{{ item.Role }}</td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm "
+            (click)="editMember(item.Id!)">
+
+            Sửa
+
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="deleteMember(item.Id!)">
+
+            Xóa
+
+          </button>
+
+        </td>
+
+      </tr>
+
+      <tr *ngIf="members.length === 0">
+
+        <td
+          colspan="6"
+          class="text-center py-4 text-muted">
+
+          Chưa có thành viên nào
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+  </div>
+
+</div>

@@ -1,0 +1,106 @@
+<div class="container mt-4">
+
+  <div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+
+      <h4>
+
+        {{ isEdit
+        ? 'Cập nhật thành viên'
+        : 'Thêm thành viên' }}
+
+      </h4>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Project ID
+        </label>
+
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="member.ProjectId">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Mã sinh viên
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="member.MaSinhVien">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Họ và tên
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="member.HoVaTen">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Vai trò
+        </label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="member.Role">
+
+          <option value="Leader">
+            Leader
+          </option>
+
+          <option value="Member">
+            Member
+          </option>
+
+          <option value="Supporter">
+            Supporter
+          </option>
+
+        </select>
+
+      </div>
+
+      <button
+        class="btn btn-success me-2"
+        (click)="save()">
+
+        {{ isEdit
+        ? 'Cập nhật'
+        : 'Lưu' }}
+
+      </button>
+
+      <button
+        class="btn btn-secondary"
+        (click)="goBack()">
+
+        Quay lại
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

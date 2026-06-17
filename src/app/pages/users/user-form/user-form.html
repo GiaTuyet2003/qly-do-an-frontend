@@ -1,0 +1,95 @@
+<div class="container mt-4">
+
+  <div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+
+      <h4>
+
+        {{ isEdit
+        ? 'Cập nhật người dùng'
+        : 'Thêm người dùng' }}
+
+      </h4>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="mb-3">
+
+        <label>Username</label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="user.Username">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Họ tên</label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="user.FullName">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          class="form-control"
+          [(ngModel)]="user.Email">
+
+      </div>
+
+      <div class="mb-3">
+          <label>Mật khẩu <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" [(ngModel)]="user.Password">
+        </div>
+
+      <div class="mb-3">
+
+        <label>Vai trò</label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="user.Role">
+
+          <option value="Admin">
+            Admin
+          </option>
+
+          <option value="Lecturer">Giảng viên</option>
+
+        </select>
+
+      </div>
+
+      <button
+        class="btn btn-success me-2"
+        (click)="save()">
+
+        Lưu
+
+      </button>
+
+      <button
+        class="btn btn-secondary"
+        (click)="goBack()">
+
+        Quay lại
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

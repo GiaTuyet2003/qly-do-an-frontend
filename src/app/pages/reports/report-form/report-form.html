@@ -1,0 +1,68 @@
+<div class="container mt-4">
+
+  <div class="card shadow">
+
+    <div
+      class="card-header bg-primary text-white">
+
+      <h4>
+        Tạo báo cáo
+      </h4>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Loại báo cáo
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="reportType">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Mô tả
+        </label>
+
+        <textarea
+          class="form-control"
+          rows="4"
+          [(ngModel)]="description">
+        </textarea>
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          File đính kèm
+        </label>
+
+        <input
+          type="file"
+          class="form-control"
+          (change)="onFileChange($event)">
+
+      </div>
+
+      <button
+        class="btn btn-success"
+        (click)="save()">
+
+        Tạo báo cáo
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

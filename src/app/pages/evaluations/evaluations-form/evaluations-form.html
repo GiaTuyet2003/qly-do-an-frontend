@@ -1,0 +1,103 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header">
+      <h4>{{ isEdit ? 'Cập nhật Đánh giá' : 'Tạo Đánh giá Mới' }}</h4>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="save()">
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Đề tài <span class="text-danger">*</span></label>
+            <select class="form-select" [(ngModel)]="evaluation.ProjectId" name="ProjectId" required>
+              <option value="">-- Chọn đề tài --</option>
+              <option *ngFor="let p of projects" [value]="p.Id">
+                {{ p.Name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Hội đồng <span class="text-danger">*</span></label>
+            <select class="form-select" [(ngModel)]="evaluation.BoardId" name="BoardId" required>
+              <option value="">-- Chọn hội đồng --</option>
+              <option *ngFor="let b of boards" [value]="b.Id">
+                {{ b.Name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Ngày đánh giá</label>
+            <input type="date" class="form-control" [(ngModel)]="evaluation.EvaluationDate" name="EvaluationDate">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Phiên đánh giá</label>
+            <select class="form-select" [(ngModel)]="evaluation.Session" name="Session">
+              <option value="Midterm">Giữa kỳ</option>
+              <option value="Final">Cuối kỳ</option>
+              <option value="ReDefense">Bảo vệ lại</option>
+              <option value="Other">Khác</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Nhận xét / Ghi chú</label>
+          <textarea class="form-control" rows="3" [(ngModel)]="evaluation.Comments" name="Comments"></textarea>
+        </div>
+
+        <div *ngIf="isLocked" class="alert alert-warning">
+          <strong>Đánh giá đã được DUYỆT.</strong> Không thể chỉnh sửa điểm số và tiêu chí.
+        </div>
+
+        <!-- Phần Tiêu chí đánh giá -->
+        <h5 class="mt-4">Tiêu chí đánh giá</h5>
+        <button type="button" class="btn btn-success btn-sm mb-3" (click)="addCriterion()">
+          + Thêm tiêu chí
+        </button>
+
+        <table class="table table-sm">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Điểm</th>
+              <th>Tỷ lệ (%)</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of criteria; let i = index">
+              <td>
+                <input type="text" class="form-control" [(ngModel)]="c.CriterionName"
+                       [ngModelOptions]="{standalone: true}" placeholder="Tên tiêu chí">
+              </td>
+              <td>
+                <input type="number" class="form-control" [(ngModel)]="c.Score"
+                       [ngModelOptions]="{standalone: true}" min="0" max="10" step="0.1">
+              </td>
+              <td>
+                <input type="number" class="form-control" [(ngModel)]="c.Weight"
+                       [ngModelOptions]="{standalone: true}" min="0" max="100">
+              </td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="removeCriterion(i)">
+                  Xóa
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary me-2">
+            {{ isEdit ? 'Cập nhật' : 'Tạo đánh giá' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="goBack()">Quay lại</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

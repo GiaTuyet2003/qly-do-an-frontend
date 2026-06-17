@@ -1,0 +1,75 @@
+<app-navbar></app-navbar>
+<div class="d-flex">
+  <app-sidebar></app-sidebar>
+  <div class="container-fluid p-4">
+    <div class="content-box">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2>
+          Quản lý đồ án
+        </h2>
+
+        <button class="btn btn-primary" (click)="addProject()">
+          Thêm đồ án
+        </button>
+      </div>
+
+      <table class="table table-hover mt-3">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Tên đồ án</th>
+            <th>Mô tả</th>
+            <th>Ngày bắt đầu</th>
+            <th>Ngày kết thúc</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let project of projects">
+            <td>{{ project.Id }}</td>
+            <td>{{ project.Name }}</td>
+            <td>{{ project.Description }}</td>
+            <td>
+              {{ project.StartDate | date:'dd/MM/yyyy' }}
+            </td>
+            <td>
+              {{ project.EndDate | date:'dd/MM/yyyy' }}
+            </td>
+            <td>
+              <span class="badge bg-secondary" *ngIf="project.Status === 'Pending'">
+                Chờ duyệt
+              </span>
+              <span class="badge bg-warning text-dark" *ngIf="project.Status === 'InProgress'">
+                Đang thực hiện
+              </span>
+              <span class="badge bg-success" *ngIf="project.Status === 'Completed'">
+                Hoàn thành
+              </span>
+              <span class="badge bg-danger" *ngIf="project.Status === 'Cancelled'">
+                Đã hủy
+              </span>
+            </td>
+
+            <td>
+              <button class="btn btn-warning btn-sm me-2" (click)="editProject(project.Id!)">
+                Sửa
+              </button>
+
+              <button class="btn btn-danger btn-sm" (click)="deleteProject(project.Id!)">
+                Xóa
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="projects.length === 0">
+            <td colspan="7" class="text-center">
+              Chưa có đồ án nào
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

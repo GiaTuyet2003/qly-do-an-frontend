@@ -1,0 +1,75 @@
+:host {
+
+  display: block;
+
+  min-height: 100vh;
+
+  background: linear-gradient(
+    135deg,
+    #C5DCF7 0%,
+    #D0E2F5 40%,
+    #C7E8DE 75%,
+    #BFD8DE 100%
+  );
+}
+
+.container-fluid {
+
+  margin-left: 260px;
+
+  margin-top: 80px;
+
+  padding: 25px;
+
+  width: calc(100% - 290px);
+}
+
+/* Chỉ khung nội dung trắng */
+
+.content-box {
+
+  background: white;
+
+  border-radius: 24px;
+
+  padding: 25px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+}
+
+h2 {
+
+  color: #1e293b;
+
+  font-size: 26px;
+
+  font-weight: 700;
+}
+
+.table {
+
+  background: white;
+
+  font-size: 14px;
+
+  margin-bottom: 0;
+}
+
+.table thead {
+
+  background: #f8fafc;
+}
+
+.table th,
+.table td {
+
+  padding: 10px;
+
+  vertical-align: middle;
+}
+
+.btn {
+
+  border-radius: 10px;
+}

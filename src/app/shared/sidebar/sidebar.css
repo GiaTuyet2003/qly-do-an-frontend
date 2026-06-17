@@ -1,0 +1,48 @@
+.sidebar {
+
+  position: fixed;
+
+  top: 90px;
+
+  left: 15px;
+
+  width: 230px;
+
+  height: calc(100vh - 105px);
+
+  background: white;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 5px 20px rgba(0,0,0,.08);
+
+  overflow-y: auto;
+}
+
+.sidebar h4 {
+
+  color: #1e293b;
+
+  font-weight: 700;
+}
+
+.sidebar a {
+
+  display: block;
+
+  padding: 14px 20px;
+
+  color: #334155;
+
+  text-decoration: none;
+
+  transition: .2s;
+}
+
+.sidebar a:hover {
+
+  background: #eff6ff;
+
+  color: #2563eb;
+}

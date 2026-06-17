@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="container-fluid p-4">
+     <div class="content-box">
+    <div
+      class="d-flex justify-content-between align-items-center">
+      <h2 class="mb-0">Quản lý Hội đồng Đánh giá</h2>
+      <button class="btn btn-primary" (click)="addBoard()">
+         Thêm hội đồng
+      </button>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Tên hội đồng</th>
+              <th>Loại</th>
+              <th>Trạng thái</th>
+              <th>Ngày thành lập</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let board of boards">
+              <td>{{ board.Id }}</td>
+              <td>{{ board.Name }}</td>
+              <td>{{ board.Type }}</td>
+              <td>
+                <span class="badge"
+                      [class.bg-success]="board.Status === 'Active'"
+                      [class.bg-warning]="board.Status === 'Completed'"
+                      [class.bg-danger]="board.Status === 'Cancelled'">
+                  {{ board.Status }}
+                </span>
+              </td>
+              <td>{{ board.FormedDate | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <button class="btn btn-warning btn-sm me-2" (click)="editBoard(board.Id!)">Sửa</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteBoard(board.Id!)">Xóa</button>
+              </td>
+            </tr>
+            <tr *ngIf="boards.length === 0">
+              <td colspan="6" class="text-center py-4 text-muted">Chưa có hội đồng nào</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

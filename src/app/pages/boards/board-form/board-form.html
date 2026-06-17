@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header">
+      <h4>{{ isEdit ? 'Cập nhật Hội đồng' : 'Thêm Hội đồng Mới' }}</h4>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="save()">
+
+        <div class="mb-3">
+          <label class="form-label">Tên hội đồng <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" [(ngModel)]="board.Name" name="Name" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Mô tả</label>
+          <textarea class="form-control" rows="3" [(ngModel)]="board.Description" name="Description"></textarea>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Loại hội đồng</label>
+            <select class="form-select" [(ngModel)]="board.Type" name="Type">
+              <option value="Midterm">Giữa kỳ</option>
+              <option value="Final">Cuối kỳ / Bảo vệ</option>
+              <option value="Defense">Bảo vệ</option>
+              <option value="Review">Review</option>
+              <option value="Other">Khác</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Trạng thái</label>
+            <select class="form-select" [(ngModel)]="board.Status" name="Status">
+              <option value="Active">Hoạt động</option>
+              <option value="Completed">Hoàn thành</option>
+              <option value="Cancelled">Đã hủy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Ngày thành lập</label>
+          <input type="date" class="form-control" [(ngModel)]="board.FormedDate" name="FormedDate">
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary me-2">
+            {{ isEdit ? 'Cập nhật' : 'Thêm hội đồng' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="goBack()">Quay lại</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
